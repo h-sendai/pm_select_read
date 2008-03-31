@@ -101,7 +101,19 @@ int read_len(host_info *hp, int n)
 		}
 		else if (hp->data_len == 0) {
 			fprintf(stderr, "length 0 returns\n");
-			send_len_request(hp);
+			/*
+			   XXX: maintainability
+			   There is same code in read_data().
+			*/
+			if (hp->request_counter == n_request) {
+				hp->status = END;
+				if (has_all_data_from_all_machines_received()) {
+					exit(0);
+				}
+			}
+			else {
+				send_len_request(hp);
+			}
 		}
 	}
 	else {
