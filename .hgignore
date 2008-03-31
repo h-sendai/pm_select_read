@@ -1,0 +1,7 @@
+syntax: glob
+select_test
+data*
+.depend
+*.o
+*.d
+*~
