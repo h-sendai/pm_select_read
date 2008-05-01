@@ -1,6 +1,7 @@
 syntax: glob
 select_test
 data*
+*.dump
 .depend
 *.o
 *.d

@@ -46,6 +46,7 @@ int main(int argc, char *argv[])
 			fprintf(stderr, "%s connection fail\n", (*ptr)->ip_address);
 			exit(1);
 		}
+		//sleep(1);
 		max_fd = (*ptr)->sockfd;
 		FD_SET((*ptr)->sockfd, &allset);
 	}
