@@ -28,6 +28,8 @@ int prepare_host_list(int n_hosts, int octet_4_start)
 		//ptr->event_counter = 0;
 		ptr->status        = START;
 		ptr->request_counter = 0;
+		ptr->total_events    = 0;
+		ptr->total_bytes     = 0;
 
 		host_list[i] = ptr;
 	}

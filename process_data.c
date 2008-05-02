@@ -4,6 +4,24 @@
 #include <strings.h>
 #include "select_test.h"
 
+int print_data_info(host_info *hp)
+{
+	fprintf(stderr, "%12s request # %6d %4d events %6d bytes\n",
+		hp->ip_address, hp->request_counter, hp->data_len/4,
+		hp->data_counter);
+	return 0;
+}
+
+int print_total_data_info()
+{
+	host_info **ptr;
+	for (ptr = host_list; (*ptr) != NULL; ptr ++) {
+		fprintf(stderr, "%12s | Total Events: %d | Total Bytes: %d\n",
+			(*ptr)->ip_address, (*ptr)->total_events, (*ptr)->total_bytes);
+	}
+	return 0;
+}
+
 int prepare_len_request_array(int event_num)
 {
 	int word_num = event_num * 4;
@@ -59,10 +77,9 @@ int read_data(host_info *hp, unsigned char *ptr, int n)
 	bcopy(ptr, &(hp->data_buf[hp->data_counter]), n);
 	hp->data_counter += n;
 	if (hp->data_counter == hp->data_len * 2) {
-		fprintf(stderr, "%s data_counter: %d\n",
-			hp->ip_address, hp->data_counter);
-		//fprintf(stderr, "%s all data for request #%d received.\n",
-		//	hp->ip_address, hp->request_counter);
+		print_data_info(hp);
+		hp->total_bytes += hp->data_counter;
+		hp->total_events += hp->data_len/4;
 		/* XXX */
 		if (! isatty(STDOUT_FILENO)) {
 			write(1, hp->data_buf, hp->data_counter);
@@ -70,6 +87,7 @@ int read_data(host_info *hp, unsigned char *ptr, int n)
 		if (hp->request_counter == n_request) {
 			hp->status = END;
 			if (has_all_data_from_all_machines_received()) {
+				print_total_data_info();
 				exit(0);
 			}
 		}
@@ -94,13 +112,14 @@ int read_len(host_info *hp, int n)
 			(hp->len_buf[1] << 16) +
 			(hp->len_buf[2] <<  8) +
 			 hp->len_buf[3];
-		fprintf(stderr, "%s data_len: %d\n", hp->ip_address, hp->data_len);
+		//fprintf(stderr, "%s data_len: %d\n", hp->ip_address, hp->data_len);
 		if (hp->data_len > 0) {
 			hp->status = RECV_DATA;
 			read_data(hp, &(hp->read_buf[LEN_LEN - hp->len_counter]), n - LEN_LEN + hp->len_counter); 
 		}
 		else if (hp->data_len == 0) {
-			fprintf(stderr, "length 0 returns\n");
+			print_data_info(hp);
+			//fprintf(stderr, "length 0 returns\n");
 			/*
 			   XXX: maintainability
 			   There is same code in read_data().

@@ -26,6 +26,8 @@ typedef struct {
 	int  data_counter;
 	int  data_len;
 	int  request_counter;
+	int  total_events;
+	int  total_bytes;
 	unsigned char len_buf[LEN_BUF_SIZE];
 	unsigned char read_buf[READ_BUF_SIZE];
 	unsigned char data_buf[DATA_BUF_SIZE];
