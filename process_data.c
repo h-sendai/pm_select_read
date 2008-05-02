@@ -78,6 +78,23 @@ int has_all_data_from_all_machines_received(void)
 	}
 }
 
+void has_read_finished(host_info *hp)
+{
+	if (hp->request_counter == n_request) {
+		hp->status = END;
+		if (select_verbose) {
+			fprintf(stderr, "%s read end\n", hp->ip_address);
+		}
+		if (has_all_data_from_all_machines_received()) {
+			print_total_data_info();
+			exit(0);
+		}
+	}
+	else {
+		send_len_request(hp);
+	}
+}
+
 int read_data(host_info *hp, unsigned char *ptr, int n)
 {
 	bcopy(ptr, &(hp->data_buf[hp->data_counter]), n);
@@ -92,19 +109,7 @@ int read_data(host_info *hp, unsigned char *ptr, int n)
 		if (! isatty(STDOUT_FILENO)) {
 			write(1, hp->data_buf, hp->data_counter);
 		}
-		if (hp->request_counter == n_request) {
-			hp->status = END;
-			if (select_verbose) {
-				fprintf(stderr, "%s read end\n", hp->ip_address);
-			}
-			if (has_all_data_from_all_machines_received()) {
-				print_total_data_info();
-				exit(0);
-			}
-		}
-		else {
-			send_len_request(hp);
-		}
+		has_read_finished(hp);
 	}
 	return 0;
 }
@@ -144,20 +149,7 @@ int read_len(host_info *hp, int n)
 				print_data_info(hp);
 			}
 			hp->zero_counter ++;
-			//fprintf(stderr, "length 0 returns\n");
-			/*
-			   XXX: maintainability
-			   There is same code in read_data().
-			*/
-			if (hp->request_counter == n_request) {
-				hp->status = END;
-				if (has_all_data_from_all_machines_received()) {
-					exit(0);
-				}
-			}
-			else {
-				send_len_request(hp);
-			}
+			has_read_finished(hp);
 		}
 	}
 	else {
