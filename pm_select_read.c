@@ -13,6 +13,8 @@ int verbose;
 int select_verbose;
 int sleep_before_send_len;
 
+fd_set allset;
+
 void sig_int(int signo)
 {
 	print_total_data_info();
@@ -28,7 +30,7 @@ void sig_alrm(int signo)
 int main(int argc, char *argv[])
 {
 	host_info **ptr;
-	fd_set allset, rset;
+	fd_set rset;
 	int max_fd;
 	int ch;
 	int i;

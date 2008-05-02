@@ -1,6 +1,8 @@
 #ifndef _SELECT_TEST_H
 #define _SELECT_TEST_H 1
 
+#include <sys/select.h>
+
 /*
 #define READ_BUF_SIZE	1 * 1024 * 1024
 #define DATA_BUF_SIZE	1 * 1024 * 1024
@@ -37,6 +39,8 @@ typedef struct {
 
 host_info *host_list[1024];
 host_info *host_rev_list[1024];
+
+extern fd_set allset;
 
 extern int n_request;
 extern int verbose;
