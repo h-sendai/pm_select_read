@@ -1,11 +1,13 @@
 CFLAGS += -g -Wall -O0
-PROG = select_test
-SRCS += main.c
+PROG = pm_select_read
+SRCS += pm_select_read.h
+SRCS += pm_select_read.c
 SRCS += host_list.c
-SRCS += select_test.h
 SRCS += process_data.c
 SRCS += socket.c
 SRCS += status.c
+SRCS += usage.c
+SRCS += my_signal.c
 NO_MAN = true
 NO_OBJ = true
 .include <bsd.prog.mk>

@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "select_test.h"
+#include "pm_select_read.h"
 
 int init_host_info_counter(host_info *hp) {
 	hp->len_counter  = 0;
@@ -13,28 +13,24 @@ int init_host_info_counter(host_info *hp) {
 	return 0;
 }
 
-int prepare_host_list(int n_hosts, int octet_4_start)
+host_info *prepare_host_list(char *ip_address)
 {
-	int i;
 	host_info *ptr;
 
-	for (i = 0; i < n_hosts; i ++) {
-		ptr = malloc(sizeof(host_info));
-		snprintf(ptr->ip_address, sizeof(ptr->ip_address),
-			"192.168.0.%d", i + octet_4_start);
-		ptr->port          = 23;
-		init_host_info_counter(ptr);
-		//ptr->len_counter   = 0;
-		//ptr->event_counter = 0;
-		ptr->status        = START;
-		ptr->request_counter = 0;
-		ptr->total_events    = 0;
-		ptr->total_bytes     = 0;
+	ptr = malloc(sizeof(host_info));
+	ptr->ip_address = strdup(ip_address);
+	//snprintf(ptr->ip_address, sizeof(ptr->ip_address),
+	//	"192.168.0.%d", i + octet_4_start);
+	ptr->port            = 23;
+	ptr->status          = START;
+	ptr->request_counter = 0;
+	ptr->total_events    = 0;
+	ptr->total_bytes     = 0;
+	ptr->select_counter  = 0;
+	ptr->zero_counter    = 0;
+	init_host_info_counter(ptr);
 
-		host_list[i] = ptr;
-	}
-	host_list[i] = NULL;
-	return 0;
+	return ptr;
 }
 
 /* 

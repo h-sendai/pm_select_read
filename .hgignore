@@ -1,5 +1,5 @@
 syntax: glob
-select_test
+pm_select_read
 data*
 *.dump
 .depend

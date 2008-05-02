@@ -18,7 +18,7 @@
 #define LEN_LEN			4
 
 typedef struct {
-	char ip_address[16];
+	char *ip_address;
 	int  port;
 	int  sockfd;
 	int  status;
@@ -28,21 +28,30 @@ typedef struct {
 	int  request_counter;
 	int  total_events;
 	int  total_bytes;
+	int  select_counter;
+	int  zero_counter;
 	unsigned char len_buf[LEN_BUF_SIZE];
 	unsigned char read_buf[READ_BUF_SIZE];
 	unsigned char data_buf[DATA_BUF_SIZE];
 } host_info;
 
 host_info *host_list[1024];
+host_info *host_rev_list[1024];
 
 extern int n_request;
-extern int prepare_host_list(int, int);
+extern int verbose;
+extern int select_verbose;
+extern int sleep_before_send_len;
+
+extern host_info *prepare_host_list(char *);
 extern int prepare_len_request_array(int);
 extern int get_reverse_host_list(host_info **);
 extern int print_ip_address(host_info *);
 extern int process_data(host_info *);
 extern int send_len_request(host_info *);
 extern int init_host_info_counter(host_info *);
+extern int print_total_data_info(void);
+extern void usage();
 
 unsigned char len_request[8];
 //= { 0xa3, 0, 0, 0, 0, 0, 0, 0 };

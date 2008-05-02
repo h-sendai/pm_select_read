@@ -1,52 +1,116 @@
 #include <sys/select.h>
+#include <err.h>
 #include <errno.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <unistd.h>
-#include "select_test.h"
+#include "my_signal.h"
+#include "pm_select_read.h"
 #include "sitcp.h"
 
 int n_request;
+int verbose;
+int select_verbose;
+int sleep_before_send_len;
+
+void sig_int(int signo)
+{
+	print_total_data_info();
+	exit(0);
+}
+
+void sig_alrm(int signo)
+{
+	print_total_data_info();
+	exit(0);
+}
+
 int main(int argc, char *argv[])
 {
 	host_info **ptr;
 	fd_set allset, rset;
 	int max_fd;
-	int n_event;
-	int n_host;
-	int octet_4_start;
+	int ch;
+	int i;
+	int n_event   = 4096;
+	int select_reverse = -1;
+	double alarm_sec = -1.0;
 
-	if (argc == 4 || argc == 5) {
-		n_event   = atoi(argv[1]);
-		n_host    = atoi(argv[2]);
-		n_request = atoi(argv[3]);
-		if (argc == 4) {
-			octet_4_start = 16;
-		}
-		else {
-			octet_4_start = atoi(argv[4]);
+	n_request = 4;
+	verbose = 0;
+	sleep_before_send_len = -1;
+
+
+	while ( (ch = getopt(argc, argv, "e:Fn:rS:T:vV")) != -1) {
+		switch(ch) {
+			case 'e':
+				n_event = atoi(optarg);
+				break;
+			case 'n':
+				n_request = atoi(optarg);
+				break;
+			case 'V':
+				select_verbose = 1;
+				break;
+			case 'v':
+				verbose = 1;
+				break;
+			case 'r':
+				select_reverse = 1;
+				break;
+			case 'S':
+				sleep_before_send_len = atoi(optarg);
+				break;
+			case 'T':
+				alarm_sec = atof(optarg);
+				break;
+			case '?':
+			default:
+				break;
 		}
 	}
-	else {
-		fprintf(stderr, "%s <n_event> <n_host> <n_request> [octet_4_start]\n", argv[0]);
-		exit(1);
+		
+	argc -= optind;
+	argv += optind;
+
+	if (argc == 0) {
+		usage();
+		errx(1, "need one or more ip address");
 	}
+
+	my_signal(SIGINT,  sig_int);
+
+	if (alarm_sec > 0) {
+		my_signal(SIGALRM, sig_alrm);
+		/* XXX */
+		n_request = 1000000000;
+		ualarm(alarm_sec * 1000000, 0);
+	}
+
+	for (i = 0; i < argc; i++) {
+		host_list[i] = prepare_host_list(argv[i]);
+	}
+	/* XXX */
+	host_list[i] = NULL;
+	get_reverse_host_list(host_rev_list);
 
 	prepare_len_request_array(n_event);
-	prepare_host_list(n_host, octet_4_start);
 
 	FD_ZERO(&allset);
 	FD_ZERO(&rset);
 
 	/* CONNECT */
 	for (ptr = host_list; (*ptr) != NULL; ptr ++) {
-		print_ip_address(*ptr);
+		if (verbose) {
+			print_ip_address(*ptr);
+		}
 		if ( ((*ptr)->sockfd =
 				connect_tcp((*ptr)->ip_address, (*ptr)->port, 2.0)) < 0) {
 			fprintf(stderr, "%s connection fail\n", (*ptr)->ip_address);
+			usage();
 			exit(1);
 		}
-		//sleep(1);
+		fprintf(stderr, "connection: %s\n", (*ptr)->ip_address);
 		max_fd = (*ptr)->sockfd;
 		FD_SET((*ptr)->sockfd, &allset);
 	}
@@ -77,8 +141,11 @@ int main(int argc, char *argv[])
 			}
 		}
 		else { /* select() returns successful */
+			/* XXX */
+			//for (ptr = host_rev_list; (*ptr) != NULL; ptr ++) {
 			for (ptr = host_list; (*ptr) != NULL; ptr ++) {
 				if (FD_ISSET((*ptr)->sockfd, &rset)) {
+					(*ptr)->select_counter ++;
 					process_data(*ptr);
 				}
 			}
