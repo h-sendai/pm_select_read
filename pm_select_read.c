@@ -34,14 +34,13 @@ int main(int argc, char *argv[])
 	int max_fd;
 	int ch;
 	int i;
-	int n_event   = 4096;
+	int n_event        = 4096;
 	int select_reverse = -1;
-	double alarm_sec = -1.0;
+	double alarm_sec   = -1.0;
 
-	n_request = 4;
-	verbose = 0;
+	n_request             = 4;
+	verbose               = 0;
 	sleep_before_send_len = -1;
-
 
 	while ( (ch = getopt(argc, argv, "e:Fn:rS:T:vV")) != -1) {
 		switch(ch) {
@@ -85,7 +84,7 @@ int main(int argc, char *argv[])
 	if (alarm_sec > 0) {
 		my_signal(SIGALRM, sig_alrm);
 		/* XXX */
-		n_request = 1000000000;
+		n_request = -1;
 		ualarm(alarm_sec * 1000000, 0);
 	}
 
@@ -102,6 +101,7 @@ int main(int argc, char *argv[])
 	FD_ZERO(&rset);
 
 	/* CONNECT */
+
 	for (ptr = host_list; (*ptr) != NULL; ptr ++) {
 		if (verbose) {
 			print_ip_address(*ptr);
