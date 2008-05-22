@@ -1,0 +1,207 @@
+connection: 192.168.0.16
+connection: 192.168.0.17
+connection: 192.168.0.18
+connection: 192.168.0.19
+connection: 192.168.0.20
+connection: 192.168.0.21
+connection: 192.168.0.22
+connection: 192.168.0.23
+connection: 192.168.0.24
+connection: 192.168.0.25
+connection: 192.168.0.26
+connection: 192.168.0.27
+connection: 192.168.0.28
+connection: 192.168.0.29
+connection: 192.168.0.30
+connection: 192.168.0.31
+connection: 192.168.0.32
+connection: 192.168.0.33
+connection: 192.168.0.34
+connection: 192.168.0.35
+connection: 192.168.0.36
+connection: 192.168.0.37
+connection: 192.168.0.38
+connection: 192.168.0.39
+connection: 192.168.0.40
+connection: 192.168.0.41
+connection: 192.168.0.42
+connection: 192.168.0.43
+connection: 192.168.0.44
+connection: 192.168.0.45
+connection: 192.168.0.46
+connection: 192.168.0.47
+connection: 192.168.0.48
+connection: 192.168.0.49
+connection: 192.168.0.50
+connection: 192.168.0.51
+connection: 192.168.0.52
+connection: 192.168.0.53
+connection: 192.168.0.54
+connection: 192.168.0.55
+connection: 192.168.0.56
+connection: 192.168.0.57
+connection: 192.168.0.58
+connection: 192.168.0.59
+connection: 192.168.0.60
+connection: 192.168.0.61
+connection: 192.168.0.62
+connection: 192.168.0.63
+connection: 192.168.0.64
+connection: 192.168.0.65
+connection: 192.168.0.66
+connection: 192.168.0.67
+connection: 192.168.0.68
+connection: 192.168.0.69
+connection: 192.168.0.70
+connection: 192.168.0.71
+connection: 192.168.0.72
+connection: 192.168.0.73
+connection: 192.168.0.74
+connection: 192.168.0.75
+connection: 192.168.0.76
+connection: 192.168.0.77
+connection: 192.168.0.78
+connection: 192.168.0.79
+connection: 192.168.0.80
+connection: 192.168.0.81
+connection: 192.168.0.82
+connection: 192.168.0.83
+connection: 192.168.0.84
+connection: 192.168.0.85
+connection: 192.168.0.86
+connection: 192.168.0.87
+connection: 192.168.0.88
+connection: 192.168.0.89
+connection: 192.168.0.90
+connection: 192.168.0.91
+connection: 192.168.0.92
+connection: 192.168.0.93
+connection: 192.168.0.94
+connection: 192.168.0.95
+connection: 192.168.0.96
+connection: 192.168.0.97
+connection: 192.168.0.98
+connection: 192.168.0.99
+connection: 192.168.0.100
+connection: 192.168.0.101
+connection: 192.168.0.102
+connection: 192.168.0.103
+connection: 192.168.0.104
+connection: 192.168.0.105
+connection: 192.168.0.106
+connection: 192.168.0.107
+connection: 192.168.0.108
+connection: 192.168.0.109
+connection: 192.168.0.110
+connection: 192.168.0.111
+connection: 192.168.0.112
+connection: 192.168.0.113
+connection: 192.168.0.114
+connection: 192.168.0.115
+
+100 PSD Module
+Data generator pulser was connected to only 192.168.0.56.
+The other modules does not have connected generator.
+Last 20 modules could not receive clock pulse from GATE Module
+so the numver of events (including T0 data and equipment data) are zero.
+
+192.168.0.16     5022 events (    40176 bytes ) Select: 50000 Zero: 47489
+192.168.0.17     5023 events (    40184 bytes ) Select: 50000 Zero: 47488
+192.168.0.18     5022 events (    40176 bytes ) Select: 50000 Zero: 47489
+192.168.0.19     5033 events (    40264 bytes ) Select: 50000 Zero: 47488
+192.168.0.20     5022 events (    40176 bytes ) Select: 50000 Zero: 47489
+192.168.0.21     5022 events (    40176 bytes ) Select: 50000 Zero: 47489
+192.168.0.22     5022 events (    40176 bytes ) Select: 50000 Zero: 47488
+192.168.0.23     5022 events (    40176 bytes ) Select: 50000 Zero: 47489
+192.168.0.24     5022 events (    40176 bytes ) Select: 50000 Zero: 47488
+192.168.0.25     5022 events (    40176 bytes ) Select: 50000 Zero: 47489
+192.168.0.26     5022 events (    40176 bytes ) Select: 50000 Zero: 47489
+192.168.0.27     5022 events (    40176 bytes ) Select: 50000 Zero: 47489
+192.168.0.28     5022 events (    40176 bytes ) Select: 50000 Zero: 47489
+192.168.0.29     5022 events (    40176 bytes ) Select: 50000 Zero: 47489
+192.168.0.30     5022 events (    40176 bytes ) Select: 50000 Zero: 47489
+192.168.0.31     5022 events (    40176 bytes ) Select: 50000 Zero: 47488
+192.168.0.32     5022 events (    40176 bytes ) Select: 50000 Zero: 47489
+192.168.0.33     5037 events (    40296 bytes ) Select: 50000 Zero: 47488
+192.168.0.34     5022 events (    40176 bytes ) Select: 50000 Zero: 47489
+192.168.0.35     5022 events (    40176 bytes ) Select: 50000 Zero: 47488
+192.168.0.36     5022 events (    40176 bytes ) Select: 50000 Zero: 47489
+192.168.0.37     5022 events (    40176 bytes ) Select: 50000 Zero: 47488
+192.168.0.38     5022 events (    40176 bytes ) Select: 50000 Zero: 47489
+192.168.0.39     5022 events (    40176 bytes ) Select: 50000 Zero: 47489
+192.168.0.40     5022 events (    40176 bytes ) Select: 50000 Zero: 47489
+192.168.0.41     5022 events (    40176 bytes ) Select: 50000 Zero: 47489
+192.168.0.42     5022 events (    40176 bytes ) Select: 50000 Zero: 47489
+192.168.0.43     5022 events (    40176 bytes ) Select: 50000 Zero: 47489
+192.168.0.44     5022 events (    40176 bytes ) Select: 50000 Zero: 47489
+192.168.0.45     5022 events (    40176 bytes ) Select: 50000 Zero: 47488
+192.168.0.46     5022 events (    40176 bytes ) Select: 50000 Zero: 47489
+192.168.0.47     5022 events (    40176 bytes ) Select: 50000 Zero: 47489
+192.168.0.48     5022 events (    40176 bytes ) Select: 50000 Zero: 47488
+192.168.0.49     5022 events (    40176 bytes ) Select: 50000 Zero: 47487
+192.168.0.50     5022 events (    40176 bytes ) Select: 50000 Zero: 47489
+192.168.0.51     5022 events (    40176 bytes ) Select: 50000 Zero: 47489
+192.168.0.52     5022 events (    40176 bytes ) Select: 50000 Zero: 47487
+192.168.0.53     5022 events (    40176 bytes ) Select: 50000 Zero: 47489
+192.168.0.54     5022 events (    40176 bytes ) Select: 50000 Zero: 47489
+192.168.0.55     5022 events (    40176 bytes ) Select: 50000 Zero: 47489
+192.168.0.56 74441820 events ( 595534560 bytes ) Select: 419196 Zero: 0
+192.168.0.57     5022 events (    40176 bytes ) Select: 50000 Zero: 47489
+192.168.0.58     5022 events (    40176 bytes ) Select: 50000 Zero: 47489
+192.168.0.59     5022 events (    40176 bytes ) Select: 50000 Zero: 47488
+192.168.0.60     5022 events (    40176 bytes ) Select: 50000 Zero: 47489
+192.168.0.61     5022 events (    40176 bytes ) Select: 50000 Zero: 47489
+192.168.0.62     5022 events (    40176 bytes ) Select: 50000 Zero: 47488
+192.168.0.63     5022 events (    40176 bytes ) Select: 50000 Zero: 47488
+192.168.0.64     5022 events (    40176 bytes ) Select: 50000 Zero: 47488
+192.168.0.65     5022 events (    40176 bytes ) Select: 50000 Zero: 47489
+192.168.0.66     5022 events (    40176 bytes ) Select: 50000 Zero: 47489
+192.168.0.67     5022 events (    40176 bytes ) Select: 50000 Zero: 47488
+192.168.0.68     5022 events (    40176 bytes ) Select: 50000 Zero: 47489
+192.168.0.69     5022 events (    40176 bytes ) Select: 50000 Zero: 47489
+192.168.0.70     5022 events (    40176 bytes ) Select: 50000 Zero: 47489
+192.168.0.71     5022 events (    40176 bytes ) Select: 50000 Zero: 47487
+192.168.0.72     5022 events (    40176 bytes ) Select: 50000 Zero: 47488
+192.168.0.73     5022 events (    40176 bytes ) Select: 50000 Zero: 47489
+192.168.0.74     5022 events (    40176 bytes ) Select: 50000 Zero: 47489
+192.168.0.75     5022 events (    40176 bytes ) Select: 50000 Zero: 47489
+192.168.0.76     5022 events (    40176 bytes ) Select: 50000 Zero: 47488
+192.168.0.77     5022 events (    40176 bytes ) Select: 50000 Zero: 47488
+192.168.0.78     5022 events (    40176 bytes ) Select: 50000 Zero: 47489
+192.168.0.79     5022 events (    40176 bytes ) Select: 50000 Zero: 47489
+192.168.0.80     5022 events (    40176 bytes ) Select: 50000 Zero: 47489
+192.168.0.81     5022 events (    40176 bytes ) Select: 50000 Zero: 47489
+192.168.0.82     5022 events (    40176 bytes ) Select: 50000 Zero: 47489
+192.168.0.83     5022 events (    40176 bytes ) Select: 50000 Zero: 47489
+192.168.0.84     5022 events (    40176 bytes ) Select: 50000 Zero: 47489
+192.168.0.85     5022 events (    40176 bytes ) Select: 50000 Zero: 47489
+192.168.0.86     5022 events (    40176 bytes ) Select: 50000 Zero: 47489
+192.168.0.87     5022 events (    40176 bytes ) Select: 50000 Zero: 47489
+192.168.0.88     5022 events (    40176 bytes ) Select: 50000 Zero: 47487
+192.168.0.89     5022 events (    40176 bytes ) Select: 50000 Zero: 47489
+192.168.0.90     5022 events (    40176 bytes ) Select: 50000 Zero: 47488
+192.168.0.91     5022 events (    40176 bytes ) Select: 50000 Zero: 47488
+192.168.0.92     5022 events (    40176 bytes ) Select: 50000 Zero: 47489
+192.168.0.93     5022 events (    40176 bytes ) Select: 50000 Zero: 47487
+192.168.0.94     5022 events (    40176 bytes ) Select: 50000 Zero: 47489
+192.168.0.95     5022 events (    40176 bytes ) Select: 50000 Zero: 47488
+192.168.0.96        0 events (        0 bytes ) Select: 50000 Zero: 50000
+192.168.0.97        0 events (        0 bytes ) Select: 50000 Zero: 50000
+192.168.0.98        0 events (        0 bytes ) Select: 50000 Zero: 50000
+192.168.0.99        0 events (        0 bytes ) Select: 50000 Zero: 50000
+192.168.0.100        0 events (        0 bytes ) Select: 50000 Zero: 50000
+192.168.0.101        0 events (        0 bytes ) Select: 50000 Zero: 50000
+192.168.0.102        0 events (        0 bytes ) Select: 50000 Zero: 50000
+192.168.0.103        0 events (        0 bytes ) Select: 50000 Zero: 50000
+192.168.0.104        0 events (        0 bytes ) Select: 50000 Zero: 50000
+192.168.0.105        0 events (        0 bytes ) Select: 50000 Zero: 50000
+192.168.0.106        0 events (        0 bytes ) Select: 50000 Zero: 50000
+192.168.0.107        0 events (        0 bytes ) Select: 50000 Zero: 50000
+192.168.0.108        0 events (        0 bytes ) Select: 50000 Zero: 50000
+192.168.0.109        0 events (        0 bytes ) Select: 50000 Zero: 50000
+192.168.0.110        0 events (        0 bytes ) Select: 50000 Zero: 50000
+192.168.0.111        0 events (        0 bytes ) Select: 50000 Zero: 50000
+192.168.0.112        0 events (        0 bytes ) Select: 50000 Zero: 50000
+192.168.0.113        0 events (        0 bytes ) Select: 50000 Zero: 50000
+192.168.0.114        0 events (        0 bytes ) Select: 50000 Zero: 50000
+192.168.0.115        0 events (        0 bytes ) Select: 50000 Zero: 50000
