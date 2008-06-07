@@ -142,7 +142,7 @@ int main(int argc, char *argv[])
 				exit(1);
 			}
 		}
-		else { /* select() returns successful */
+		else { /* select() returns successfully */
 			/* XXX */
 			//for (ptr = host_rev_list; (*ptr) != NULL; ptr ++) {
 			for (ptr = host_list; (*ptr) != NULL; ptr ++) {
