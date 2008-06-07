@@ -147,7 +147,7 @@ int main(int argc, char *argv[])
 			//for (ptr = host_rev_list; (*ptr) != NULL; ptr ++) {
 			for (ptr = host_list; (*ptr) != NULL; ptr ++) {
 				if (FD_ISSET((*ptr)->sockfd, &rset)) {
-					(*ptr)->select_counter ++;
+					(*ptr)->fd_isset_counter ++;
 					process_data(*ptr);
 				}
 			}

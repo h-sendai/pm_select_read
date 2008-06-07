@@ -16,11 +16,11 @@ int print_total_data_info()
 {
 	host_info **ptr;
 	for (ptr = host_list; (*ptr) != NULL; ptr ++) {
-		fprintf(stderr, "%12s %8d events ( %8d bytes ) Select: %5d Zero: %d\n",
+		fprintf(stderr, "%12s %8d events ( %8d bytes ) FD_ISSET: %5d Zero: %d\n",
 			(*ptr)->ip_address,
 			(*ptr)->total_events,
 			(*ptr)->total_bytes,
-			(*ptr)->select_counter,
+			(*ptr)->fd_isset_counter,
 			(*ptr)->zero_counter
 		);
 	}

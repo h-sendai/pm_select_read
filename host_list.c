@@ -21,13 +21,13 @@ host_info *prepare_host_list(char *ip_address)
 	ptr->ip_address = strdup(ip_address);
 	//snprintf(ptr->ip_address, sizeof(ptr->ip_address),
 	//	"192.168.0.%d", i + octet_4_start);
-	ptr->port            = 23;
-	ptr->status          = START;
-	ptr->request_counter = 0;
-	ptr->total_events    = 0;
-	ptr->total_bytes     = 0;
-	ptr->select_counter  = 0;
-	ptr->zero_counter    = 0;
+	ptr->port             = 23;
+	ptr->status           = START;
+	ptr->request_counter  = 0;
+	ptr->total_events     = 0;
+	ptr->total_bytes      = 0;
+	ptr->fd_isset_counter = 0;
+	ptr->zero_counter     = 0;
 	init_host_info_counter(ptr);
 
 	return ptr;

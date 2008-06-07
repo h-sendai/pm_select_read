@@ -30,7 +30,7 @@ typedef struct {
 	int  request_counter;
 	int  total_events;
 	int  total_bytes;
-	int  select_counter;
+	int  fd_isset_counter;
 	int  zero_counter;
 	unsigned char len_buf[LEN_BUF_SIZE];
 	unsigned char read_buf[READ_BUF_SIZE];
