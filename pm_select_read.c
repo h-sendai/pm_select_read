@@ -138,7 +138,7 @@ int main(int argc, char *argv[])
 				continue;
 			}
 			else {
-				fprintf(stderr, "select error\n");
+				perror("select error");
 				exit(1);
 			}
 		}
