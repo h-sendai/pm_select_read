@@ -34,6 +34,8 @@ int main(int argc, char *argv[])
 	int max_fd;
 	int ch;
 	int i;
+	int port;
+	int pflag          = 0;
 	int n_event        = 4096;
 	int select_reverse = -1;
 	double alarm_sec   = -1.0;
@@ -42,13 +44,17 @@ int main(int argc, char *argv[])
 	verbose               = 0;
 	sleep_before_send_len = -1;
 
-	while ( (ch = getopt(argc, argv, "e:Fn:rS:T:vV")) != -1) {
+	while ( (ch = getopt(argc, argv, "e:Fn:p:rS:T:vV")) != -1) {
 		switch(ch) {
 			case 'e':
 				n_event = atoi(optarg);
 				break;
 			case 'n':
 				n_request = atoi(optarg);
+				break;
+			case 'p':
+				pflag = 1;
+				port  = atoi(optarg);
 				break;
 			case 'V':
 				select_verbose = 1;
@@ -93,6 +99,11 @@ int main(int argc, char *argv[])
 	}
 	/* XXX */
 	host_list[i] = NULL;
+	if (pflag) {
+		for (ptr = host_list; (*ptr) != NULL; ptr ++) {
+			(*ptr)->port = port;
+		}
+	}
 	get_reverse_host_list(host_rev_list);
 
 	prepare_len_request_array(n_event);
