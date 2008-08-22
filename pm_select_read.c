@@ -35,16 +35,17 @@ int main(int argc, char *argv[])
 	int ch;
 	int i;
 	int port;
-	int pflag          = 0;
 	int n_event        = 4096;
 	int select_reverse = -1;
 	double alarm_sec   = -1.0;
+	int pflag          = 0;
+	int so_recv_buf	   = 0;
 
 	n_request             = 4;
 	verbose               = 0;
 	sleep_before_send_len = -1;
 
-	while ( (ch = getopt(argc, argv, "e:Fn:p:rS:T:vV")) != -1) {
+	while ( (ch = getopt(argc, argv, "e:n:p:rR:S:T:vV")) != -1) {
 		switch(ch) {
 			case 'e':
 				n_event = atoi(optarg);
@@ -54,22 +55,25 @@ int main(int argc, char *argv[])
 				break;
 			case 'p':
 				pflag = 1;
-				port  = atoi(optarg);
-				break;
-			case 'V':
-				select_verbose = 1;
-				break;
-			case 'v':
-				verbose = 1;
+				port = atoi(optarg);
 				break;
 			case 'r':
 				select_reverse = 1;
+				break;
+			case 'R':
+				so_recv_buf = atoi(optarg);
 				break;
 			case 'S':
 				sleep_before_send_len = atoi(optarg);
 				break;
 			case 'T':
 				alarm_sec = atof(optarg);
+				break;
+			case 'v':
+				verbose = 1;
+				break;
+			case 'V':
+				select_verbose = 1;
 				break;
 			case '?':
 			default:
@@ -118,21 +122,28 @@ int main(int argc, char *argv[])
 			print_ip_address(*ptr);
 		}
 		if ( ((*ptr)->sockfd =
-				connect_tcp((*ptr)->ip_address, (*ptr)->port, 2.0)) < 0) {
+				connect_tcp((*ptr)->ip_address, (*ptr)->port, 10.0)) < 0) {
 			fprintf(stderr, "%s connection fail\n", (*ptr)->ip_address);
 			usage();
 			exit(1);
 		}
 		fprintf(stderr, "connection: %s\n", (*ptr)->ip_address);
+		print_sockopt((*ptr)->sockfd);
+		if (so_recv_buf) {
+			set_so_recv_buf((*ptr)->sockfd, so_recv_buf);
+			print_sockopt((*ptr)->sockfd);
+		}
 		max_fd = (*ptr)->sockfd;
 		FD_SET((*ptr)->sockfd, &allset);
 	}
 
-	/* FIRST DATA LEN REQUEST */
 
 	for (ptr = host_list; (*ptr) != NULL; ptr ++) {
 		init_host_info_counter(*ptr);
 	}
+
+	/* SEND FIRST REQUEST */
+
 	for (ptr = host_list; (*ptr) != NULL; ptr ++) {
 		if (send_len_request(*ptr) < 0) {
 			fprintf(stderr, "send_len_request fail\n");
@@ -154,8 +165,6 @@ int main(int argc, char *argv[])
 			}
 		}
 		else { /* select() returns successfully */
-			/* XXX */
-			//for (ptr = host_rev_list; (*ptr) != NULL; ptr ++) {
 			for (ptr = host_list; (*ptr) != NULL; ptr ++) {
 				if (FD_ISSET((*ptr)->sockfd, &rset)) {
 					(*ptr)->fd_isset_counter ++;

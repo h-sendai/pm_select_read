@@ -55,6 +55,8 @@ extern int process_data(host_info *);
 extern int send_len_request(host_info *);
 extern int init_host_info_counter(host_info *);
 extern int print_total_data_info(void);
+extern int print_sockopt(int);
+extern int set_so_recv_buf(int, int);
 extern void usage();
 
 unsigned char len_request[8];
