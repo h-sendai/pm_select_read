@@ -156,8 +156,8 @@ int read_len(host_info *hp, int n)
 	}
 	else {
 		fprintf(stderr, "warn: read partial length (harmless)\n");
-		bcopy(&(hp->len_buf[hp->len_counter]), hp->read_buf, n);
-		hp->len_counter = n;
+		bcopy(hp->read_buf, &(hp->len_buf[hp->len_counter]), n);
+		hp->len_counter += n;
 	}
 	return 0;
 }
