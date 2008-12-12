@@ -12,19 +12,20 @@ int n_request;
 int verbose;
 int select_verbose;
 int sleep_before_send_len;
+volatile sig_atomic_t has_alarm = 0;
 
 fd_set allset;
 
 void sig_int(int signo)
 {
-	print_total_data_info();
-	exit(0);
+	has_alarm = 1;
+	return;
 }
 
 void sig_alrm(int signo)
 {
-	print_total_data_info();
-	exit(0);
+	has_alarm = 1;
+	return;
 }
 
 int main(int argc, char *argv[])

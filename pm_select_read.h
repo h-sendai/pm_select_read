@@ -2,6 +2,8 @@
 #define _SELECT_TEST_H 1
 
 #include <sys/select.h>
+#include <stdio.h>
+#include "my_signal.h"
 
 /*
 #define READ_BUF_SIZE	1 * 1024 * 1024
@@ -35,6 +37,7 @@ typedef struct {
 	unsigned char len_buf[LEN_BUF_SIZE];
 	unsigned char read_buf[READ_BUF_SIZE];
 	unsigned char data_buf[DATA_BUF_SIZE];
+	FILE *fp;
 } host_info;
 
 host_info *host_list[1024];
@@ -46,6 +49,7 @@ extern int n_request;
 extern int verbose;
 extern int select_verbose;
 extern int sleep_before_send_len;
+extern volatile sig_atomic_t has_alarm;
 
 extern host_info *prepare_host_list(char *);
 extern int prepare_len_request_array(int);
@@ -57,6 +61,7 @@ extern int init_host_info_counter(host_info *);
 extern int print_total_data_info(void);
 extern int print_sockopt(int);
 extern int set_so_recv_buf(int, int);
+extern int fopen_file(char *, host_info *);
 extern void usage();
 
 unsigned char len_request[8];

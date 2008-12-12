@@ -80,7 +80,7 @@ int has_all_data_from_all_machines_received(void)
 
 void has_read_finished(host_info *hp)
 {
-	if (hp->request_counter == n_request) {
+	if (hp->request_counter == n_request || has_alarm) {
 		hp->status = END;
 		FD_CLR(hp->sockfd, &allset);
 		close(hp->sockfd);
