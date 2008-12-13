@@ -1,6 +1,7 @@
 CFLAGS = -g -Wall -O0
 PROG = pm_select_read
 
+OBJS += fileutil.o
 OBJS += host_list.o
 OBJS += my_signal.o
 OBJS += pm_select_read.o

@@ -1,3 +1,4 @@
+#include <err.h>
 #include <stdio.h>
 #include <unistd.h>
 #include <stdlib.h>
@@ -108,8 +109,14 @@ int read_data(host_info *hp, unsigned char *ptr, int n)
 		hp->total_bytes += hp->data_counter;
 		hp->total_events += hp->data_len/4;
 		/* XXX */
-		if (! isatty(STDOUT_FILENO)) {
-			write(1, hp->data_buf, hp->data_counter);
+		//if (! isatty(STDOUT_FILENO)) {
+		//	write(1, hp->data_buf, hp->data_counter);
+		//}
+		if (save_file) {
+			fwrite(hp->data_buf, hp->data_counter, 1, hp->fp);
+			if (ferror(hp->fp)) {
+				err(1, "save to file: %s", hp->filepath);
+			}
 		}
 		has_read_finished(hp);
 	}

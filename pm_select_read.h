@@ -38,6 +38,7 @@ typedef struct {
 	unsigned char read_buf[READ_BUF_SIZE];
 	unsigned char data_buf[DATA_BUF_SIZE];
 	FILE *fp;
+	char filepath[1024];
 } host_info;
 
 host_info *host_list[1024];
@@ -49,6 +50,8 @@ extern int n_request;
 extern int verbose;
 extern int select_verbose;
 extern int sleep_before_send_len;
+extern int debug;
+extern int save_file;
 extern volatile sig_atomic_t has_alarm;
 
 extern host_info *prepare_host_list(char *);

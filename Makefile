@@ -2,6 +2,7 @@ CFLAGS += -g -Wall -O0
 PROG = pm_select_read
 SRCS += pm_select_read.h
 SRCS += pm_select_read.c
+SRCS += fileutil.c
 SRCS += host_list.c
 SRCS += process_data.c
 SRCS += socket.c

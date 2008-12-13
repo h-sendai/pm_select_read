@@ -12,6 +12,8 @@ int n_request;
 int verbose;
 int select_verbose;
 int sleep_before_send_len;
+int debug                       = 0;
+int save_file                   = 0;
 volatile sig_atomic_t has_alarm = 0;
 
 fd_set allset;
@@ -19,12 +21,18 @@ fd_set allset;
 void sig_int(int signo)
 {
 	has_alarm = 1;
+	if (debug) {
+		fprintf(stderr, "sigint\n");
+	}
 	return;
 }
 
 void sig_alrm(int signo)
 {
 	has_alarm = 1;
+	if (debug) {
+		fprintf(stderr, "alarm\n");
+	}
 	return;
 }
 
@@ -41,13 +49,21 @@ int main(int argc, char *argv[])
 	double alarm_sec   = -1.0;
 	int pflag          = 0;
 	int so_recv_buf	   = 0;
+	char *output_dir;
 
 	n_request             = 4;
 	verbose               = 0;
 	sleep_before_send_len = -1;
 
-	while ( (ch = getopt(argc, argv, "e:n:p:rR:S:T:vV")) != -1) {
+	while ( (ch = getopt(argc, argv, "dD:e:n:p:rR:S:T:vV")) != -1) {
 		switch(ch) {
+			case 'd':
+				debug = 1;
+				break;
+			case 'D':
+				save_file  = 1;
+				output_dir = optarg;
+				break;
 			case 'e':
 				n_event = atoi(optarg);
 				break;
@@ -110,6 +126,16 @@ int main(int argc, char *argv[])
 		}
 	}
 	get_reverse_host_list(host_rev_list);
+	if (save_file) {
+		for (ptr = host_list; (*ptr) != NULL; ptr ++) {
+			if (debug) {
+				fprintf(stderr, "fopen_file: %s\n", (*ptr)->ip_address);
+			}
+			if (fopen_file(output_dir, *ptr) < 0) {
+				errx(1, "open file fail");
+			}
+		}
+	}
 
 	prepare_len_request_array(n_event);
 
@@ -119,7 +145,7 @@ int main(int argc, char *argv[])
 	/* CONNECT */
 
 	for (ptr = host_list; (*ptr) != NULL; ptr ++) {
-		if (verbose) {
+		if (debug) {
 			print_ip_address(*ptr);
 		}
 		if ( ((*ptr)->sockfd =
@@ -128,11 +154,15 @@ int main(int argc, char *argv[])
 			usage();
 			exit(1);
 		}
-		fprintf(stderr, "connection: %s\n", (*ptr)->ip_address);
-		print_sockopt((*ptr)->sockfd);
+		if (debug) {
+			fprintf(stderr, "connection: %s\n", (*ptr)->ip_address);
+			print_sockopt((*ptr)->sockfd);
+		}
 		if (so_recv_buf) {
 			set_so_recv_buf((*ptr)->sockfd, so_recv_buf);
-			print_sockopt((*ptr)->sockfd);
+			if (debug) {
+				print_sockopt((*ptr)->sockfd);
+			}
 		}
 		max_fd = (*ptr)->sockfd;
 		FD_SET((*ptr)->sockfd, &allset);
