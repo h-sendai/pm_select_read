@@ -84,6 +84,10 @@ void has_read_finished(host_info *hp)
 	if (hp->request_counter == n_request || has_alarm) {
 		hp->status = END;
 		FD_CLR(hp->sockfd, &allset);
+		if (debug) {
+			fprintf(stderr, "%s ", hp->ip_address);
+			print_sockopt(hp->sockfd);
+		}
 		close(hp->sockfd);
 		if (select_verbose) {
 			fprintf(stderr, "%s read end\n", hp->ip_address);

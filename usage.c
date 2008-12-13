@@ -4,6 +4,8 @@ int usage()
 {
 	char *message =
 	"pm_select_read [options] ip_address ...\n"
+	"-d debug\n"
+	"-D data_save_dir\n"
 	"-e num_of_event\n"
 	"-n num_of_request\n"
 	"-v verbose\n"
