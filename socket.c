@@ -53,18 +53,25 @@ USAGE:
 int connect_udp(char *ip_address, int port, float timeout)
 {
 	int fd;
-	fd = connect_sitcp(ip_address, port, timeout, SOCK_DGRAM);
+	fd = connect_sitcp(ip_address, port, timeout, SOCK_DGRAM, -1);
 	return fd;
 }
 
 int connect_tcp(char *ip_address, int port, float timeout)
 {
 	int fd;
-	fd = connect_sitcp(ip_address, port, timeout, SOCK_STREAM);
+	fd = connect_sitcp(ip_address, port, timeout, SOCK_STREAM, -1);
 	return fd;
 }
 
-int connect_sitcp(char *ip_address, int port, float timeout, int type)
+int connect_tcp_so_rcvbuf(char *ip_address, int port, float timeout, int so_rcvbuf)
+{
+	int fd;
+	fd = connect_sitcp(ip_address, port, timeout, SOCK_STREAM, so_rcvbuf);
+	return fd;
+}
+
+int connect_sitcp(char *ip_address, int port, float timeout, int type, int so_rcvbuf)
 {
 	int sockfd;
 	struct sockaddr_in servaddr;
@@ -111,6 +118,14 @@ int connect_sitcp(char *ip_address, int port, float timeout, int type)
 
 	if (setsockopt(sockfd, SOL_SOCKET, SO_RCVTIMEO, &tv, sizeof(tv)) < 0) {
 		return -1;
+	}
+
+	if (type == SOCK_STREAM && so_rcvbuf != -1) {
+		int recv_buf_size = so_rcvbuf;
+		if (setsockopt(sockfd, SOL_SOCKET, SO_RCVBUF,
+				&recv_buf_size, sizeof(recv_buf_size)) < 0) {
+			return -1;
+		}
 	}
 	if (connect(sockfd, (SA *)&servaddr, sizeof(servaddr)) < 0) {
 		return -1;

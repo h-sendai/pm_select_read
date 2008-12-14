@@ -85,7 +85,7 @@ void has_read_finished(host_info *hp)
 		hp->status = END;
 		FD_CLR(hp->sockfd, &allset);
 		if (debug) {
-			fprintf(stderr, "%s ", hp->ip_address);
+			fprintf(stderr, "read end:   %s ", hp->ip_address);
 			print_sockopt(hp->sockfd);
 		}
 		close(hp->sockfd);

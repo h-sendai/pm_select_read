@@ -48,7 +48,7 @@ int main(int argc, char *argv[])
 	int select_reverse = -1;
 	double alarm_sec   = -1.0;
 	int pflag          = 0;
-	int so_recv_buf	   = 0;
+	int so_rcvbuf	   = -1;
 	char *output_dir;
 
 	n_request             = 4;
@@ -78,7 +78,7 @@ int main(int argc, char *argv[])
 				select_reverse = 1;
 				break;
 			case 'R':
-				so_recv_buf = atoi(optarg);
+				so_rcvbuf = atoi(optarg);
 				break;
 			case 'S':
 				sleep_before_send_len = atoi(optarg);
@@ -145,24 +145,16 @@ int main(int argc, char *argv[])
 	/* CONNECT */
 
 	for (ptr = host_list; (*ptr) != NULL; ptr ++) {
-		if (debug) {
-			print_ip_address(*ptr);
-		}
 		if ( ((*ptr)->sockfd =
-				connect_tcp((*ptr)->ip_address, (*ptr)->port, 10.0)) < 0) {
+				connect_tcp_so_rcvbuf(
+					(*ptr)->ip_address, (*ptr)->port, 10.0, so_rcvbuf)) < 0) {
 			fprintf(stderr, "%s connection fail\n", (*ptr)->ip_address);
 			usage();
 			exit(1);
 		}
 		if (debug) {
-			fprintf(stderr, "connection: %s\n", (*ptr)->ip_address);
+			fprintf(stderr, "connection: %s ", (*ptr)->ip_address);
 			print_sockopt((*ptr)->sockfd);
-		}
-		if (so_recv_buf) {
-			set_so_recv_buf((*ptr)->sockfd, so_recv_buf);
-			if (debug) {
-				print_sockopt((*ptr)->sockfd);
-			}
 		}
 		max_fd = (*ptr)->sockfd;
 		FD_SET((*ptr)->sockfd, &allset);

@@ -24,7 +24,8 @@ typedef struct bcp_header {
 
 extern int connect_udp(char *ip_address, int port, float timeout);
 extern int connect_tcp(char *ip_address, int port, float timeout);
-extern int connect_sitcp(char *ip_address, int port, float timeout, int type);
+extern int connect_tcp_so_rcvbuf(char *ip_address, int port, float timeout, int so_rcvbuf);
+extern int connect_sitcp(char *ip_address, int port, float timeout, int type, int so_rcvbuf);
 extern int write_udp(int sockfd, unsigned char *buf, int nbytes);
 extern int read_udp(int sockfd, unsigned char *buf, int nbytes);
 extern int pack(unsigned char *packet, bcp_header *p, unsigned char *data);
