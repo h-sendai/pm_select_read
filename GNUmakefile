@@ -1,4 +1,4 @@
-CFLAGS = -g -Wall -O0
+CFLAGS = -g -Wall -O0 -D_FILE_OFFSET_BITS=64
 PROG = pm_select_read
 
 OBJS += fileutil.o
