@@ -41,8 +41,8 @@ typedef struct {
 	char filepath[1024];
 } host_info;
 
-host_info *host_list[1024];
-host_info *host_rev_list[1024];
+extern host_info *host_list[1024];
+extern host_info *host_rev_list[1024];
 
 extern fd_set allset;
 
@@ -67,7 +67,7 @@ extern int set_so_recv_buf(int, int);
 extern int fopen_file(char *, host_info *);
 extern void usage();
 
-unsigned char len_request[8];
+extern unsigned char len_request[8];
 //= { 0xa3, 0, 0, 0, 0, 0, 0, 0 };
 
 #endif

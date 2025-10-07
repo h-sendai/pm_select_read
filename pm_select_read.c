@@ -18,6 +18,10 @@ volatile sig_atomic_t has_alarm = 0;
 
 fd_set allset;
 
+host_info *host_list[1024];
+host_info *host_rev_list[1024];
+unsigned char len_request[8];
+
 void sig_int(int signo)
 {
 	has_alarm = 1;
